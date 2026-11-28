@@ -7,8 +7,10 @@ help: ## List targets
 gen: ## Regenerate sqlc code
 	sqlc generate
 
-gen-check: gen ## Fail if generated code is out of date
-	git diff --exit-code -- '*/internal/*q/'
+GEN := ':(glob)**/internal/*q/**'
+
+gen-check: gen ## Fail if generated code is out of date (changed or untracked)
+	@test -z "$$(git status --porcelain -- $(GEN))" || { git status --short -- $(GEN); exit 1; }
 
 test: ## Unit tests; integration tests need TEST_DATABASE_URL
 	go test -race ./...

@@ -134,11 +134,11 @@ sql:
               pointer: true
   - engine: postgresql
     schema: [sqlc/contract.sql, schema/migrations]
-    queries: audit/queries.sql
+    queries: notify/queries.sql
     gen:
       go:
-        package: auditq
-        out: audit/internal/auditq
+        package: notifyq
+        out: notify/internal/notifyq
         sql_package: pgx/v5
         emit_json_tags: true
         emit_empty_slices: true
@@ -200,11 +200,11 @@ sql:
               pointer: true
   - engine: postgresql
     schema: [sqlc/contract.sql, schema/migrations]
-    queries: notify/queries.sql
+    queries: ruian/queries.sql
     gen:
       go:
-        package: notifyq
-        out: notify/internal/notifyq
+        package: ruianq
+        out: ruian/internal/ruianq
         sql_package: pgx/v5
         emit_json_tags: true
         emit_empty_slices: true
