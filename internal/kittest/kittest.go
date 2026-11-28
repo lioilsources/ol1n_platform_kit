@@ -53,7 +53,7 @@ func Pool(t *testing.T) (*pgxpool.Pool, string) {
 		t.Fatal(err)
 	}
 	q := u.Query()
-	q.Set("search_path", schema)
+	q.Set("search_path", schema+",public") // public: extensions of the image (PostGIS)
 	u.RawQuery = q.Encode()
 	pool, err := tenancy.Open(ctx, u.String())
 	if err != nil {

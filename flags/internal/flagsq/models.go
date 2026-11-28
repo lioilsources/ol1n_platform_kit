@@ -48,6 +48,39 @@ type PushDevice struct {
 	LastSeenAt time.Time `json:"last_seen_at"`
 }
 
+type RuianPlace struct {
+	ID                int64       `json:"id"`
+	MunicipalityCode  int32       `json:"municipality_code"`
+	Municipality      string      `json:"municipality"`
+	District          *string     `json:"district"`
+	CityPart          *string     `json:"city_part"`
+	Street            *string     `json:"street"`
+	HouseNumber       int32       `json:"house_number"`
+	HouseNumberType   string      `json:"house_number_type"`
+	OrientationNumber *int32      `json:"orientation_number"`
+	OrientationLetter *string     `json:"orientation_letter"`
+	PostalCode        string      `json:"postal_code"`
+	Location          interface{} `json:"location"`
+	Label             string      `json:"label"`
+	Search            string      `json:"search"`
+}
+
+type RuianStaging struct {
+	ID                int64   `json:"id"`
+	MunicipalityCode  int32   `json:"municipality_code"`
+	Municipality      string  `json:"municipality"`
+	District          *string `json:"district"`
+	CityPart          *string `json:"city_part"`
+	Street            *string `json:"street"`
+	HouseNumber       int32   `json:"house_number"`
+	HouseNumberType   string  `json:"house_number_type"`
+	OrientationNumber *int32  `json:"orientation_number"`
+	OrientationLetter *string `json:"orientation_letter"`
+	PostalCode        string  `json:"postal_code"`
+	SjtskY            float64 `json:"sjtsk_y"`
+	SjtskX            float64 `json:"sjtsk_x"`
+}
+
 type User struct {
 	ID uuid.UUID `json:"id"`
 }

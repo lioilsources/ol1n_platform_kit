@@ -10,6 +10,7 @@ import (
 	"github.com/lioilsources/ol1n_platform_kit/audit"
 	"github.com/lioilsources/ol1n_platform_kit/flags"
 	"github.com/lioilsources/ol1n_platform_kit/principal"
+	"github.com/lioilsources/ol1n_platform_kit/ruian"
 	"github.com/lioilsources/ol1n_platform_kit/schema"
 	"github.com/lioilsources/ol1n_platform_kit/tenancy"
 )
@@ -25,7 +26,7 @@ func TestMigrateIsIdempotentAndRecords(t *testing.T) {
 		}
 	}
 	v, err := tenancy.Version(ctx, pool, schema.Migrations())
-	if err != nil || v != 3 {
+	if err != nil || v != 4 {
 		t.Fatalf("version = %d, %v", v, err)
 	}
 
@@ -77,5 +78,30 @@ INSERT INTO audit_events (entity, action) VALUES ('old', 'old.kept');`); err != 
 	var n int
 	if err := pool.QueryRow(ctx, "SELECT count(*) FROM audit_events WHERE action = 'old.kept'").Scan(&n); err != nil || n != 1 {
 		t.Fatalf("existing rows = %d, %v", n, err)
+	}
+}
+
+// The embedded RÚIAN sample imports and is searchable by address.
+func TestRuianSampleImportAndSearch(t *testing.T) {
+	pool, _ := Pool(t)
+	ctx := context.Background()
+	if err := tenancy.Migrate(ctx, pool, lockKey, schema.Migrations()); err != nil {
+		t.Fatal(err)
+	}
+	n, err := ruian.SeedSample(ctx, pool)
+	if err != nil || n == 0 {
+		t.Fatalf("seed = %d, %v", n, err)
+	}
+	if again, err := ruian.SeedSample(ctx, pool); err != nil || again != 0 {
+		t.Fatalf("second seed = %d, %v", again, err)
+	}
+	var label string
+	var lat float64
+	if err := pool.QueryRow(ctx, `SELECT label, ST_Y(location::geometry) FROM ruian_places ORDER BY id LIMIT 1`).
+		Scan(&label, &lat); err != nil {
+		t.Fatal(err)
+	}
+	if label == "" || lat < 48 || lat > 51.5 {
+		t.Fatalf("place %q at lat %f is not in Czechia", label, lat)
 	}
 }
