@@ -1,0 +1,2 @@
+{"magic_link": {"Subject": "Sign in", "Text": "Sign in:\n\n{{.Link}}"},
+ "invitation": {"Subject": "Invitation to {{.OrgName}}", "Text": "{{.InviterName}} invites you to {{.OrgName}}.\n\n{{.Link}}"}}

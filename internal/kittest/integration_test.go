@@ -25,7 +25,7 @@ func TestMigrateIsIdempotentAndRecords(t *testing.T) {
 		}
 	}
 	v, err := tenancy.Version(ctx, pool, schema.Migrations())
-	if err != nil || v != 2 {
+	if err != nil || v != 3 {
 		t.Fatalf("version = %d, %v", v, err)
 	}
 

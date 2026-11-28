@@ -14,12 +14,13 @@ make test       # integrační testy jen s TEST_DATABASE_URL (CI má postgres:17
 ## Mapa
 - `tenancy/`: pool, transakce, `AsUser`/`Elevate` (RLS), migrace s vlastní tabulkou verzí.
 - `principal/`: volající a metadata požadavku v kontextu.
-- `audit/`, `flags/`: balíčky s tabulkou; sqlc kód v `internal/<x>q`, dotazy v `queries.sql`.
+- `audit/`, `flags/`, `notify/`: balíčky s tabulkou; sqlc kód v `internal/<x>q`, dotazy v `queries.sql`.
 - `schema/migrations/`: goose migrace knihovny (tabulka `ol1n_kit_schema_version`).
 - `sqlc/contract.sql`: smlouva, kterou plní aplikace.
 - `internal/kittest/`: izolované schéma pro integrační testy.
 
 ## Invarianty
+- Hodnoty, které aplikace už nasadila, jsou parametry, ne konstanty (sůl VAPID, domény mock adres): jejich změna by rozbila odběry a e-maily.
 - Knihovna nezná nájem ani zakázku; doménové typy zůstávají v aplikacích.
 - Migrace knihovny jsou idempotentní a odpovídají tabulkám v TerraReality: její data se nestěhují.
 - Generovaný kód (`*/internal/*q/`) needituj ručně.

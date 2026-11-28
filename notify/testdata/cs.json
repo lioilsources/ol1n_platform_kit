@@ -1,0 +1,2 @@
+{"magic_link": {"Subject": "Přihlášení", "Text": "Přihlaste se:\n\n{{.Link}}"},
+ "invitation": {"Subject": "Pozvánka do {{.OrgName}}", "Text": "{{.InviterName}} vás zve do {{.OrgName}}.\n\n{{.Link}}"}}
