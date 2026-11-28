@@ -37,6 +37,17 @@ type Organization struct {
 	ID uuid.UUID `json:"id"`
 }
 
+type PushDevice struct {
+	ID         uuid.UUID `json:"id"`
+	UserID     uuid.UUID `json:"user_id"`
+	Platform   string    `json:"platform"`
+	Token      string    `json:"token"`
+	Keys       []byte    `json:"keys"`
+	Label      string    `json:"label"`
+	CreatedAt  time.Time `json:"created_at"`
+	LastSeenAt time.Time `json:"last_seen_at"`
+}
+
 type User struct {
 	ID uuid.UUID `json:"id"`
 }

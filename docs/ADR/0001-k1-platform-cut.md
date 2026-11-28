@@ -33,7 +33,7 @@ Překážky v TerraReality:
 | Krok | Balíčky | Stav |
 |---|---|---|
 | K1a | `tenancy`, `principal`, `audit`, `flags`, `schema` | hotovo v knihovně |
-| K1b | `notify` (outbox, push, web push) | čeká |
+| K1b | `notify` (outbox, šablony, push, web push; tabulka `push_devices`) | hotovo v knihovně |
 | K1c | `storage`, `realtime` (bez tabulek) | čeká |
 | K1d | `ruian`, `typstdoc` (z `leasing.Typst` a `billing.InvoiceRenderer`) | čeká |
 
