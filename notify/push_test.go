@@ -17,11 +17,11 @@ func (c *captureRT) RoundTrip(r *http.Request) (*http.Response, error) {
 }
 
 func TestPushDataCarriesKindAndID(t *testing.T) {
-	d := PushData(PushConversation, "c-1", map[string]string{"conversation_id": "c-1", "kind": "ignored"})
+	d := PushData("conversation", "c-1", map[string]string{"conversation_id": "c-1", "kind": "ignored"})
 	if d["kind"] != "conversation" || d["id"] != "c-1" || d["conversation_id"] != "c-1" {
 		t.Fatalf("data = %v", d)
 	}
-	for _, k := range []string{PushConversation, PushApplication, PushViewing, PushLease, PushObligation} {
+	for _, k := range []string{"conversation", "shift", "job"} {
 		if got := PushData(k, "x", nil); got["kind"] != k || got["id"] != "x" {
 			t.Fatalf("%s: %v", k, got)
 		}
@@ -32,7 +32,7 @@ func TestFCMPayloadHasKindIDAndLink(t *testing.T) {
 	rt := &captureRT{}
 	f := &FCM{Project: "p", HTTP: &http.Client{Transport: rt}}
 	err := f.Push(context.Background(), Push{Platform: "fcm", Token: "tok", Title: "t", Body: "b",
-		Link: "https://app.example/zpravy/c-1", Data: PushData(PushConversation, "c-1", nil)})
+		Link: "https://app.example/zpravy/c-1", Data: PushData("conversation", "c-1", nil)})
 	if err != nil {
 		t.Fatal(err)
 	}

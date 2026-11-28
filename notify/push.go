@@ -27,18 +27,9 @@ type Push struct {
 	Data     map[string]string `json:"data,omitempty"`
 }
 
-// Push kinds. The mobile app deep-links by data "kind" + "id" and falls back
-// to "link" (apps/mobile/lib/src/push/push_registrar.dart).
-const (
-	PushConversation = "conversation"
-	PushApplication  = "application"
-	PushViewing      = "viewing"
-	PushLease        = "lease"
-	PushObligation   = "obligation"
-)
-
 // PushData builds the data payload of a push: kind and id of the entity it is
-// about plus optional extra keys. Every push sender uses it.
+// about plus optional extra keys. Kinds are app-defined; the mobile app
+// deep-links by data "kind" + "id" and falls back to "link". Every push sender uses it.
 func PushData(kind, id string, extra map[string]string) map[string]string {
 	out := make(map[string]string, len(extra)+2)
 	for k, v := range extra {
