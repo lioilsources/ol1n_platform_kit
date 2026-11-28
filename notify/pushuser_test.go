@@ -44,12 +44,12 @@ func TestPushUserSendsToEveryDevice(t *testing.T) {
 		{Platform: "webpush", Token: "b", Keys: []byte(`{"p256dh":"x"}`)}, {Platform: "fcm", Token: "broken"}}}
 	p := &fakePusher{errs: map[string]error{"gone": ErrDeviceGone, "broken": errors.New("fcm: 500")}}
 	n := PushUser(context.Background(), devs, p, nil, user, Push{Title: "t", Body: "b", Link: "http://web.test/smlouvy/l1",
-		Data: PushData(PushLease, "l1", map[string]string{"state": "signed"})})
+		Data: PushData("job", "l1", map[string]string{"state": "signed"})})
 	if n != 2 || len(p.got) != 2 {
 		t.Fatalf("sent %d, pushes %+v", n, p.got)
 	}
 	for _, x := range p.got {
-		if x.UserID != user.String() || x.Data["kind"] != PushLease || x.Data["id"] != "l1" || x.Data["state"] != "signed" {
+		if x.UserID != user.String() || x.Data["kind"] != "job" || x.Data["id"] != "l1" || x.Data["state"] != "signed" {
 			t.Fatalf("push %+v", x)
 		}
 	}
