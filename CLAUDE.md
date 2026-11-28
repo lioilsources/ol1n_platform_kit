@@ -14,6 +14,7 @@ make test       # integrační testy jen s TEST_DATABASE_URL (CI má postgres:17
 ## Mapa
 - `tenancy/`: pool, transakce, `AsUser`/`Elevate` (RLS), migrace s vlastní tabulkou verzí.
 - `principal/`: volající a metadata požadavku v kontextu.
+- `storage/`, `realtime/`: S3 a Centrifugo (bez tabulek).
 - `audit/`, `flags/`, `notify/`: balíčky s tabulkou; sqlc kód v `internal/<x>q`, dotazy v `queries.sql`.
 - `schema/migrations/`: goose migrace knihovny (tabulka `ol1n_kit_schema_version`).
 - `sqlc/contract.sql`: smlouva, kterou plní aplikace.

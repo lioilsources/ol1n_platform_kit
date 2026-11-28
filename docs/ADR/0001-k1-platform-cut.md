@@ -34,7 +34,7 @@ Překážky v TerraReality:
 |---|---|---|
 | K1a | `tenancy`, `principal`, `audit`, `flags`, `schema` | hotovo v knihovně |
 | K1b | `notify` (outbox, šablony, push, web push; tabulka `push_devices`) | hotovo v knihovně |
-| K1c | `storage`, `realtime` (bez tabulek) | čeká |
+| K1c | `storage`, `realtime` (bez tabulek; kanál přes `realtime.Channel(prefix, id)`) | hotovo v knihovně |
 | K1d | `ruian`, `typstdoc` (z `leasing.Typst` a `billing.InvoiceRenderer`) | čeká |
 
 Každý krok je samostatný PR do TerraReality. Hotovo znamená, že v TerraReality projde `make test`, `make lint`, `make gen-check` a `make e2e`.
