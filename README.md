@@ -32,6 +32,23 @@ err = t.AsUser(ctx, pool, userID, func(tx pgx.Tx) error {
 
 Co musí aplikace poskytnout (smlouva): tabulky `users(id)` a `organizations(id)` a funkce `uuid_v7()`, `app_current_user()` a `app_user_org_ids()`. Ukázka je v `sqlc/contract.sql`.
 
+## SMS přes HTTP bránu
+
+`notify.SMSGateway` je `notify.Sender` pro skutečné SMS. Poskytovatele popisuje rozhraní `notify.SMSProvider`: sestaví HTTP požadavek a vyhodnotí odpověď. Zbytek dělá knihovna:
+
+- číslo musí být v E.164 (`+420777000001`), jinak `ErrSMSNumber`; normalizaci dělá aplikace;
+- jeden pokus má timeout (10 s), pokusy jsou nejvýš 3 a opakují se jen dočasné chyby (`ErrSMSTemporary`);
+- limit zpráv za minutu (30), nad limit `ErrSMSRateLimited`;
+- chyba doručení se vrací volajícímu;
+- v logu a v chybě je číslo maskované (`notify.MaskPhone`), text zprávy nikdy.
+
+```go
+sms := &notify.SMSGateway{Provider: provider, Log: log}
+sender := notify.Router{Email: email, SMS: sms}
+```
+
+Adaptér konkrétního poskytovatele v knihovně zatím není.
+
 ## Vývoj
 
 ```
