@@ -27,3 +27,4 @@ make test       # integrační testy jen s TEST_DATABASE_URL (CI má postgres:17
 - Generovaný kód (`*/internal/*q/`) needituj ručně.
 - Verze závislostí nesmí přeskočit `services/api/go.mod` v TerraReality.
 - Změna veřejného API = nová značka verze; obě aplikace si verzi připínají.
+- SMS (`notify.SMSGateway`): číslo jde do logu a do chyby jen maskované, text zprávy nikdy. Adaptér (`SMSProvider`) v chybě necituje URL ani odpověď brány.
